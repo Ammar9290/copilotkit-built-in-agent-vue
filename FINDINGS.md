@@ -1,0 +1,25 @@
+# Findings: CopilotKit docs, Built-in Agent + Vue
+
+Open doc defects for https://docs.copilotkit.ai/vue/built-in-agent (Vue selected, no agent backend, so the agent is CopilotKit's `BuiltInAgent`), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
+
+Stack: `@copilotkit/vue` 1.90.0, `@copilotkit/runtime` 1.90.0, `@copilotkit/sqlite-runner` 1.90.0, `@ag-ui/client` 1.0.5, `vue` 3.5 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
+
+## Dev blockers (seen with `vite` and normal use of the page)
+
+### [Sub-agents](https://docs.copilotkit.ai/vue/built-in-agent/multi-agent/subagents)
+**#1 Code missing in the docs; the sub-agent sample cannot run as published.**
+- **Doc:** imports `openaiText` from `"../openai-text"` (showcase-internal), shows no supervisor and no frontend code, and calls TanStack `chat()` without a `threadId`.
+- **Result:** the supervisor fails (`@tanstack/ai` 1.x requires `threadId`); nothing is delegated and `state.delegations` stays empty. Team QA doc: ❌ "Code missing in docs".
+
+## Partial (main feature works, minor defect)
+
+### [Advanced Configuration](https://docs.copilotkit.ai/vue/built-in-agent/advanced-configuration)
+**#2 `prompt` is listed as overridable but the override is silently ignored.**
+- **Doc:** "Overridable properties" lists `prompt`; the `OverridableProperty` type includes it.
+- **Result:** `BuiltInAgent` checks every other key and never `prompt`, so the browser's prompt is dropped; `model` and `temperature` overrides work.
+
+## Minor notes
+- Threads Drawer: without a license key the drawer stays on "Loading threads…" instead of the documented locked view (licensed path works per the team QA doc).
+- Tool Call Rendering: the doc's TanStack backend tool is named `weather` while every renderer targets `get_weather`; the renderers are exercised against a harness `defineTool` agent.
+- Published types reject some doc samples (`labels` on Slots, `useHumanInTheLoop` / `useRenderTool` component props); they work at runtime and are cast with a comment.
+- HARNESS: ports remapped (runtime 8480, doc 8200 via `PORT`; stand-in AG-UI agent 8481, doc 8000; Vite 5180, doc 5173 via `--port`).
