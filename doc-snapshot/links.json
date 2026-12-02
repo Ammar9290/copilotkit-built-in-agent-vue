@@ -1,0 +1,36 @@
+{
+ "root": "vue/built-in-agent",
+ "savedAt": "2026-12-02",
+ "pages": {
+  "/vue/built-in-agent": [],
+  "/vue/built-in-agent/webmcp": [],
+  "/vue/built-in-agent/telemetry": [],
+  "/vue/built-in-agent/build-with-agents": [],
+  "/vue/built-in-agent/multi-agent/subagents": [],
+  "/vue/built-in-agent/frontend-tools": [],
+  "/vue/built-in-agent/community-frameworks": [],
+  "/vue/built-in-agent/prebuilt-components": [],
+  "/vue/built-in-agent/custom-look-and-feel/slots": [],
+  "/vue/built-in-agent/headless-threads": [],
+  "/vue/built-in-agent/prebuilt-components/copilot-threads-drawer": [],
+  "/vue/built-in-agent/generative-ui/tool-rendering": [],
+  "/vue/built-in-agent/shared-state/agent-readonly": [],
+  "/vue/built-in-agent/shared-state": [],
+  "/vue/built-in-agent/custom-look-and-feel/headless-ui": [],
+  "/vue/built-in-agent/shared-state/rendering-in-app": [],
+  "/vue/built-in-agent/generative-ui/tool-based": [],
+  "/vue/built-in-agent/human-in-the-loop": [],
+  "/vue/built-in-agent/human-in-the-loop/useInterrupt": [
+   "/vue/built-in-agent/human-in-the-loop"
+  ],
+  "/vue/built-in-agent/human-in-the-loop/governed-actions": [],
+  "/vue/built-in-agent/server-tools": [],
+  "/vue/built-in-agent/human-in-the-loop/headless": [
+   "/vue/built-in-agent/human-in-the-loop/useInterrupt"
+  ],
+  "/vue/built-in-agent/mcp-servers": [],
+  "/vue/built-in-agent/model-selection": [],
+  "/vue/built-in-agent/runtime-server-adapter": [],
+  "/vue/built-in-agent/advanced-configuration": []
+ }
+}

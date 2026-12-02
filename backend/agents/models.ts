@@ -8,7 +8,13 @@
  */
 import { z } from "zod";
 import { createOpenAI } from "@ai-sdk/openai";
-import { BuiltInAgent, defineTool } from "@copilotkit/runtime/v2";
+import { streamText } from "ai"; // ADDED: AI SDK factory sample (createSafeUrlDownload)
+import {
+  BuiltInAgent,
+  defineTool,
+  convertMessagesToVercelAISDKMessages, // ADDED: harness glue for the factory sample
+  createSafeUrlDownload,
+} from "@copilotkit/runtime/v2";
 import { MODEL } from "./basics.js";
 
 // The Custom Models samples. The doc's "my-fine-tuned-model" and
@@ -146,6 +152,23 @@ export const ADVANCED_AGENTS: Record<string, { label: string; build: () => Built
           allowedHosts: ["cdn.example.com", "*.example-uploads.com"],
           maxBytes: 10 * 1024 * 1024,
         },
+      }),
+  },
+  // ADDED: doc sample "In AI SDK factory mode … Pass the same downloader"
+  // (added to the page by 2026-12-02). The doc elides the rest of the
+  // streamText() call as "// ..."; model + messages are harness glue.
+  "adv-url-download-factory": {
+    label: "factory: experimental_download: createSafeUrlDownload(...)",
+    build: () =>
+      new BuiltInAgent({
+        type: "aisdk",
+        factory: (ctx) =>
+          streamText({
+            model: openai("gpt-6-luna"), // CHANGED: fills the doc's "// ..."
+            messages: convertMessagesToVercelAISDKMessages(ctx.input.messages), // CHANGED: fills the doc's "// ..."
+            abortSignal: ctx.abortSignal,
+            experimental_download: createSafeUrlDownload({ signal: ctx.abortSignal }),
+          }),
       }),
   },
 };

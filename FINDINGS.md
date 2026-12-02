@@ -22,4 +22,5 @@ Stack: `@copilotkit/vue` 1.90.0, `@copilotkit/runtime` 1.90.0, `@copilotkit/sqli
 - Threads Drawer: without a license key the drawer stays on "Loading threads…" instead of the documented locked view (licensed path works per the team QA doc).
 - Tool Call Rendering: the doc's TanStack backend tool is named `weather` while every renderer targets `get_weather`; the renderers are exercised against a harness `defineTool` agent.
 - Published types reject some doc samples (`labels` on Slots, `useHumanInTheLoop` / `useRenderTool` component props); they work at runtime and are cast with a comment.
+- Retired 2026-12-02: MCP Apps (`/vue/built-in-agent/mcp-apps`) now returns 404 and is gone from the sidebar; marked `reachable: none` in assignment.json and skipped in the recorder (it had no harness route).
 - HARNESS: ports remapped (runtime 8480, doc 8200 via `PORT`; stand-in AG-UI agent 8481, doc 8000; Vite 5180, doc 5173 via `--port`).

@@ -355,11 +355,12 @@
    "group": "Open-Ended",
    "child": true,
    "docPath": "mcp-apps",
-   "reachable": "sidebar",
+   "reachable": "none",
    "status": "N/A",
    "findings": [],
    "notes": [
-    "Team doc: ✅ working, but this harness has no route for it yet (not built, not filmed)."
+    "Team doc: ✅ working, but this harness has no route for it yet (not built, not filmed).",
+    "Retired 2026-12-02: doc page removed (404 at /vue/built-in-agent/mcp-apps, gone from the sidebar). Schema has no retired flag, so reachable=none."
    ],
    "probed": false,
    "links": []

@@ -322,6 +322,7 @@ const PAGE_DEFS: PageDefinition[] = [
 export const SKIP_RECORDING: Record<string, string> = {
   'built-in-agent-advanced-configuration': '⚠️ prompt override silently ignored (FINDINGS.md #2)',
   'multi-agent-subagents': '❌ code missing in docs (FINDINGS.md #1)',
+  'mcp-apps': 'doc page removed 2026-12-02',
 };
 
 export const PAGES = definePages(withPackageJson(PAGE_DEFS));

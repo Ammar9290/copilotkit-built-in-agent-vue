@@ -1,0 +1,27 @@
+# Doc snapshot changelog
+
+What each `drift.mjs --sync` took into the snapshot (newest first).
+
+## 2026-12-02
+
+- headless-threads: NEW new (+180 / -0)
+- custom-look-and-feel/headless-ui: NEW new (+184 / -0)
+- prebuilt-components/copilot-threads-drawer: NEW new (+244 / -0)
+- prebuilt-components: NEW new (+67 / -0)
+- (root): NEW new (+198 / -0)
+- custom-look-and-feel/slots: NEW new (+278 / -0)
+- human-in-the-loop: NEW new (+107 / -0)
+- generative-ui/tool-based: NEW new (+86 / -0)
+- frontend-tools: NEW new (+84 / -0)
+- shared-state/agent-readonly: NEW new (+72 / -0)
+- generative-ui/tool-rendering: NEW new (+136 / -0)
+- shared-state: NEW new (+176 / -0)
+- mcp-servers: NEW new (+241 / -0)
+- mcp-apps: live HTTP 404, snapshot left as is
+- advanced-configuration: NEW new (+215 / -0)
+- multi-agent/subagents: NEW new (+223 / -0)
+- model-selection: NEW new (+277 / -0)
+- server-tools: NEW new (+198 / -0)
+- https://docs.copilotkit.ai/shared-state/rendering-in-app: NEW new (+147 / -0)
+- https://docs.copilotkit.ai/human-in-the-loop/governed-actions: NEW new (+288 / -0)
+- sidebar: baseline saved (35 pages)
