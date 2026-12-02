@@ -228,6 +228,18 @@ const PAGE_DEFS: PageDefinition[] = [
     prompt: 'Which workspace is active?',
     waitAfterPromptMs: 3000,
   },
+  // ADDED: 2026-12-02, tracked page with no harness route. React-only page (no Vue variant);
+  // the harness route quotes it (reference, no demo), so it is registered but not filmed.
+  {
+    id: 'shared-state-rendering-in-app',
+    name: 'Interactivity - Render agent state in your app',
+    videoName: 'Renderagentstateinyourapp',
+    docPath: 'https://docs.copilotkit.ai/shared-state/rendering-in-app',
+    route: 'shared-state/rendering-in-app',
+    ...ide(span('frontend/src/lib/nav-config.ts', 'path: "/shared-state/rendering-in-app"')),
+    prompt: 'Hi!',
+    waitAfterPromptMs: 3000,
+  },
   {
     id: 'human-in-the-loop',
     name: 'Interactivity - HITL Overview',
@@ -238,6 +250,19 @@ const PAGE_DEFS: PageDefinition[] = [
     prompt: 'Schedule a meeting with Alex about the Q3 roadmap.',
     waitAfterPromptMs: 3000,
   },
+  // ADDED: 2026-12-02, tracked page with no harness route. React-only page (no Vue variant);
+  // the harness route quotes it (reference, no demo), so it is registered but not filmed.
+  {
+    id: 'governed-actions',
+    name: 'Interactivity - Governed Action Approval UI',
+    videoName: 'GovernedActionApprovalUI',
+    docPath: 'https://docs.copilotkit.ai/human-in-the-loop/governed-actions',
+    route: 'human-in-the-loop/governed-actions',
+    ...ide(span('frontend/src/lib/nav-config.ts', 'path: "/human-in-the-loop/governed-actions"')),
+    prompt: 'Hi!',
+    waitAfterPromptMs: 3000,
+  },
+
 
   // ── Agent capabilities ───────────────────────────────────────────────────
   {
@@ -291,7 +316,11 @@ const PAGE_DEFS: PageDefinition[] = [
     videoName: 'AdvancedConfiguration',
     docPath: 'advanced-configuration',
     route: 'built-in-agent/advanced-configuration',
-    ...ide(span(`${A}/models.ts`, 'export const ADVANCED_AGENTS'), script(`${DEMOS}/advanced/ForwardingControls.vue`)),
+    ...ide(
+      span(`${A}/models.ts`, 'export const ADVANCED_AGENTS'),
+      span(`${A}/models.ts`, '"adv-url-download-factory": {'), // CHANGED: 2026-12-02 factory downloader sample
+      script(`${DEMOS}/advanced/ForwardingControls.vue`),
+    ),
     prompt: 'Say hello.',
     prompts: [
       'Say hello.',
@@ -323,6 +352,8 @@ export const SKIP_RECORDING: Record<string, string> = {
   'built-in-agent-advanced-configuration': '⚠️ prompt override silently ignored (FINDINGS.md #2)',
   'multi-agent-subagents': '❌ code missing in docs (FINDINGS.md #1)',
   'mcp-apps': 'doc page removed 2026-12-02',
+  'shared-state-rendering-in-app': 'React-only page, quoted not mounted (no Vue variant)',
+  'governed-actions': 'React-only page, quoted not mounted (no Vue variant)',
 };
 
 export const PAGES = definePages(withPackageJson(PAGE_DEFS));
