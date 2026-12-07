@@ -11,6 +11,11 @@ Stack: `@copilotkit/vue` 1.90.0, `@copilotkit/runtime` 1.90.0, `@copilotkit/sqli
 - **Doc:** imports `openaiText` from `"../openai-text"` (showcase-internal), shows no supervisor and no frontend code, and calls TanStack `chat()` without a `threadId`.
 - **Result:** the supervisor fails (`@tanstack/ai` 1.x requires `threadId`); nothing is delegated and `state.delegations` stays empty. Team QA doc: ❌ "Code missing in docs".
 
+### [Render agent state in your app](https://docs.copilotkit.ai/vue/built-in-agent/shared-state/rendering-in-app)
+**#3 Following the page, the agent cannot update the canvas state.**
+**Doc:** `Canvas.vue` (useAgent + `agent.value.state`) beside `<CopilotChat />` on the default agent, then "Ask the agent to mark the prototype item as done."
+**Result:** the canvas renders the UI-owned initialState, but after "Mark the prototype item as done." the run finishes with no reply and `data-done` stays `false` (CI probe 2026-12-07, 2 runs). The page gives no backend for the Built-in Agent.
+
 ## Partial (main feature works, minor defect)
 
 ### [Advanced Configuration](https://docs.copilotkit.ai/vue/built-in-agent/advanced-configuration)
