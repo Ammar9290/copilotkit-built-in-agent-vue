@@ -99,18 +99,17 @@
       "child": true,
       "docPath": "prebuilt-components/copilot-threads-drawer",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [
+        5
+      ],
       "notes": [
-        "Team doc: working (licensed). Without a license key it stays on “Loading threads…” instead of the documented locked view."
+        "Team doc: working (licensed). Without a license key it stays on “Loading threads…” instead of the documented locked view.",
+        "Issue: Drawer + chat: no locked view: without a Threads license the drawer never leaves… Recording failed in CI on 2026-12-07 (run 47824796797); set ❌ by the owner. FINDINGS.md #5."
       ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-vue-05-ThreadsDrawer",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "threads-headless",
@@ -179,18 +178,17 @@
       "child": true,
       "docPath": "generative-ui/tool-rendering",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [
+        4
+      ],
       "notes": [
-        "Team doc: working. Frontend renderers run against a harness defineTool get_weather agent (the doc's backend tool is named weather)."
+        "Team doc: working. Frontend renderers run against a harness defineTool get_weather agent (the doc's backend tool is named weather).",
+        "Issue: doc backend (TanStack weather tool): the doc backend never called its tool: chat… Recording failed in CI on 2026-12-07 (run 47824796797); set ❌ by the owner. FINDINGS.md #4."
       ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-vue-09-ToolCallRendering",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "shared-state",
@@ -299,18 +297,17 @@
       "child": true,
       "docPath": "model-selection",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [
+        6
+      ],
       "notes": [
-        "Status from the harness's own status data (not in the team doc): ✅ (filmed on openai:gpt-6-luna; other providers need their own keys)."
+        "Status from the harness's own status data (not in the team doc): ✅ (filmed on openai:gpt-6-luna; other providers need their own keys).",
+        "Issue: The agent run finished with nothing rendered (8s in): no assistant message or UI… Recording failed in CI on 2026-12-07 (run 47824796797); set ❌ by the owner. FINDINGS.md #6."
       ],
       "probed": false,
-      "links": [
-        {
-          "clip": "BIA-vue-15-ModelSelection",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "built-in-agent-advanced-configuration",

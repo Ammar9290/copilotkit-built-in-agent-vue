@@ -16,6 +16,18 @@ Stack: `@copilotkit/vue` 1.90.0, `@copilotkit/runtime` 1.90.0, `@copilotkit/sqli
 **Doc:** `Canvas.vue` (useAgent + `agent.value.state`) beside `<CopilotChat />` on the default agent, then "Ask the agent to mark the prototype item as done."
 **Result:** the canvas renders the UI-owned initialState, but after "Mark the prototype item as done." the run finishes with no reply and `data-done` stays `false` (CI probe 2026-12-07, 2 runs). The page gives no backend for the Built-in Agent.
 
+### [Tool Call Rendering](https://docs.copilotkit.ai/vue/generative-ui/tool-rendering)
+**#4 doc backend (TanStack weather tool): the doc backend never called its tool: chat…**
+- **Result:** the CI recording failed on 2026-12-07 (run 47824796797); previously ✅, set ❌ by the owner.
+
+### [Threads Drawer](https://docs.copilotkit.ai/vue/prebuilt-components/copilot-threads-drawer)
+**#5 Drawer + chat: no locked view: without a Threads license the drawer never leaves…**
+- **Result:** the CI recording failed on 2026-12-07 (run 47824796797); previously ✅, set ❌ by the owner.
+
+### [Model Selection](https://docs.copilotkit.ai/vue/model-selection)
+**#6 The agent run finished with nothing rendered (8s in): no assistant message or UI…**
+- **Result:** the CI recording failed on 2026-12-07 (run 47824796797); previously ✅, set ❌ by the owner.
+
 ## Partial (main feature works, minor defect)
 
 ### [Advanced Configuration](https://docs.copilotkit.ai/vue/built-in-agent/advanced-configuration)
