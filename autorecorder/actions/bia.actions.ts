@@ -279,6 +279,25 @@ export const runHitlAction = stepsHandler('HITL Overview', [
   { label: 'resumed with the answer', note: { selector: reply('9'), why: 'the agent folded chosen_time into its reply' } },
 ]);
 
+// ADDED: 2026-12-07, Render agent state in your app.
+export const runRenderingInAppAction = stepsHandler('Render agent state in your app', [
+  {
+    prompt: 0,
+    expect: { selector: '[data-testid="canvas"] li:nth-child(2)[data-done="true"]', why: 'the prototype item never turned data-done=true on the canvas' },
+  },
+]);
+
+// ADDED: 2026-12-07, Governed Action Approval UI (useHumanInTheLoop path).
+export const runGovernedActionsAction = stepsHandler('Governed Action Approval UI', [
+  {
+    prompt: 0,
+    awaitReply: false,
+    waitMs: 1000,
+    expect: { selector: 'button:has-text("Approve and run")', why: 'approve_governed_action never rendered GovernedActionCard with respond' },
+    run: clickAndAwaitReply('Approve and run', 3000),
+  },
+]);
+
 // ── Agent capabilities ─────────────────────────────────────────────────────
 
 export const runServerToolsAction = stepsHandler('Server Tools', [

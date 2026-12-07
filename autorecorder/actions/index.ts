@@ -53,6 +53,8 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'shared-state': vue.runSharedStateAction,
   'shared-state-agent-readonly': vue.runAgentReadonlyAction,
   'human-in-the-loop': vue.runHitlAction,
+  'shared-state-rendering-in-app': vue.runRenderingInAppAction,
+  'governed-actions': vue.runGovernedActionsAction,
   'built-in-agent-server-tools': vue.runServerToolsAction,
   'built-in-agent-mcp-servers': vue.runMcpServersAction,
   'built-in-agent-model-selection': vue.runModelSelectionAction,

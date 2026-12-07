@@ -223,15 +223,16 @@ export const NAV: NavGroup[] = [
         status: "working",
         statusNote: "Verified 2026-11-20 by the autorecorder against a live model: the agent answers northstar from useAgentContext.",
       },
-      // ADDED: 2026-12-02, tracked page that had no harness route.
+      // ADDED: 2026-12-02, tracked page; built 2026-12-07 from the live Vue page.
       {
         path: "/shared-state/rendering-in-app",
+        hasDemo: true,
         folder: "Shared state",
         title: "Render agent state in your app",
-        docPath: "/shared-state/rendering-in-app",
-        summary: "Framework-neutral page linked from the Vue sidebar; its samples are React (useAgent / agent.state rendering).",
-        status: "reference",
-        statusNote: "React-only: the sidebar links the framework-neutral page, whose frontend code is React; nothing to mount in Vue, so it is quoted here and not filmed.",
+        docPath: `${B}/shared-state/rendering-in-app`,
+        summary: "Canvas.vue reads agent.value.state with useAgent and renders it beside CopilotChat (default agent).",
+        status: "partial",
+        statusNote: "Built 2026-12-07 from the live Vue page; see assignment.json for the probe result.",
       },
       {
         path: "/human-in-the-loop",
@@ -243,15 +244,16 @@ export const NAV: NavGroup[] = [
         status: "working",
         statusNote: "Verified 2026-11-20 by the autorecorder against a live model: TimePickerCard rendered with respond; the run resumed with 09:00. The doc's card needs a type cast.",
       },
-      // ADDED: 2026-12-02, tracked page that had no harness route.
+      // ADDED: 2026-12-02, tracked page; built 2026-12-07 from the live Vue page.
       {
         path: "/human-in-the-loop/governed-actions",
+        hasDemo: true,
         folder: "Human-in-the-loop",
         title: "Governed Action Approval UI",
-        docPath: "/human-in-the-loop/governed-actions",
-        summary: "Framework-neutral page linked from the Vue sidebar; its frontend sample is React and its backend is a LangGraph Python tool, not a BuiltInAgent.",
-        status: "reference",
-        statusNote: "React-only: the sidebar links the framework-neutral page, whose frontend code is React; nothing to mount in Vue, so it is quoted here and not filmed.",
+        docPath: `${B}/human-in-the-loop/governed-actions`,
+        summary: "GovernedActionApproval (useInterrupt) and GovernedActionTool (useHumanInTheLoop approve_governed_action → GovernedActionCard) beside CopilotChat.",
+        status: "partial",
+        statusNote: "Built 2026-12-07 from the live Vue page; see assignment.json for the probe result.",
       },
     ],
   },

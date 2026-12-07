@@ -228,16 +228,15 @@ const PAGE_DEFS: PageDefinition[] = [
     prompt: 'Which workspace is active?',
     waitAfterPromptMs: 3000,
   },
-  // ADDED: 2026-12-02, tracked page with no harness route. React-only page (no Vue variant);
-  // the harness route quotes it (reference, no demo), so it is registered but not filmed.
+  // ADDED: 2026-12-02, tracked page; built 2026-12-07 from the live Vue page.
   {
     id: 'shared-state-rendering-in-app',
     name: 'Interactivity - Render agent state in your app',
     videoName: 'Renderagentstateinyourapp',
-    docPath: 'https://docs.copilotkit.ai/shared-state/rendering-in-app',
+    docPath: 'shared-state/rendering-in-app',
     route: 'shared-state/rendering-in-app',
-    ...ide(span('frontend/src/lib/nav-config.ts', 'path: "/shared-state/rendering-in-app"')),
-    prompt: 'Hi!',
+    ...ide(script(`${DEMOS}/rendering-in-app/Canvas.vue`), template(`${DEMOS}/rendering-in-app/Canvas.vue`), template(demo('shared-state/rendering-in-app'))),
+    prompt: 'Mark the prototype item as done.',
     waitAfterPromptMs: 3000,
   },
   {
@@ -250,16 +249,15 @@ const PAGE_DEFS: PageDefinition[] = [
     prompt: 'Schedule a meeting with Alex about the Q3 roadmap.',
     waitAfterPromptMs: 3000,
   },
-  // ADDED: 2026-12-02, tracked page with no harness route. React-only page (no Vue variant);
-  // the harness route quotes it (reference, no demo), so it is registered but not filmed.
+  // ADDED: 2026-12-02, tracked page; built 2026-12-07 from the live Vue page.
   {
     id: 'governed-actions',
     name: 'Interactivity - Governed Action Approval UI',
     videoName: 'GovernedActionApprovalUI',
-    docPath: 'https://docs.copilotkit.ai/human-in-the-loop/governed-actions',
+    docPath: 'human-in-the-loop/governed-actions',
     route: 'human-in-the-loop/governed-actions',
-    ...ide(span('frontend/src/lib/nav-config.ts', 'path: "/human-in-the-loop/governed-actions"')),
-    prompt: 'Hi!',
+    ...ide(script(`${DEMOS}/governed-actions/GovernedActionTool.vue`), script(`${DEMOS}/governed-actions/GovernedActionCard.vue`), script(`${DEMOS}/governed-actions/GovernedActionApproval.vue`)),
+    prompt: 'Send an email to alex@example.com saying the Q3 report is ready. Ask for my approval with approve_governed_action first (verdict require_approval).',
     waitAfterPromptMs: 3000,
   },
 
@@ -352,8 +350,6 @@ export const SKIP_RECORDING: Record<string, string> = {
   'built-in-agent-advanced-configuration': '⚠️ prompt override silently ignored (FINDINGS.md #2)',
   'multi-agent-subagents': '❌ code missing in docs (FINDINGS.md #1)',
   'mcp-apps': 'doc page removed 2026-12-02',
-  'shared-state-rendering-in-app': 'React-only page, quoted not mounted (no Vue variant)',
-  'governed-actions': 'React-only page, quoted not mounted (no Vue variant)',
 };
 
 export const PAGES = definePages(withPackageJson(PAGE_DEFS));
