@@ -392,11 +392,12 @@
       "child": true,
       "docPath": "https://docs.copilotkit.ai/human-in-the-loop/governed-actions",
       "reachable": "sidebar",
-      "status": "N/A",
+      "status": "✅",
       "findings": [],
       "notes": [
         "2026-12-07: built from the live Vue page (verbatim components, harness DemoFrame provider). CI probe 47826123325 passed 1/1 (approve_governed_action card, Approve and run). Needs a second probe pass before ✅.",
-        "Team doc: ✅ working, but this harness has no route for it yet (not built, not filmed)."
+        "Team doc: ✅ working, but this harness has no route for it yet (not built, not filmed).",
+        "2026-12-07: CI probe passed twice (runs 47825746687/47836393547 react, 47826123325/47831815718 vue) -> ✅."
       ],
       "probed": true,
       "links": []
