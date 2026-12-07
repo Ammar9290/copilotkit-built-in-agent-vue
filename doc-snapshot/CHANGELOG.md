@@ -2,6 +2,14 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-07
+
+- (root): LOW prose (+1 / -1)
+- shared-state: LOW prose (+1 / -1)
+- shared-state/agent-readonly: LOW prose (+1 / -1)
+- mcp-apps: live HTTP 404, snapshot left as is
+- https://docs.copilotkit.ai/human-in-the-loop/governed-actions: LOW prose (+1 / -1)
+
 ## 2026-12-02
 
 - headless-threads: NEW new (+180 / -0)

@@ -158,7 +158,7 @@ import SharedWorkspace from "./components/SharedWorkspace.vue";
 
 ## Streaming partial state updates [#streaming-partial-state-updates]
 
-By default, shared state only updates *between* backend checkpoints, so a long-running tool call appears as one big burst at the end. State streaming copies a tool argument into a state key while the model writes it, so the UI can watch the answer assemble token-by-token. The sample below is the LangGraph (Python) version.
+By default, shared state only updates *between* backend checkpoints, so a long-running tool call appears as one big burst at the end. State streaming copies a tool argument into a state key while the model writes it, so the UI can watch the answer assemble token-by-token. The sample below is the LangChain (Python) version.
 
 > **Not available for CopilotKit's Built-in Agent yet.** The Shared State: Streaming demo for CopilotKit's Built-in Agent can't run yet, so its code isn't shown here.
 
