@@ -19,9 +19,18 @@ const backendFiles = import.meta.glob(
   { query: "?raw", import: "default" },
 ) as Record<string, () => Promise<string>>;
 
+// ADDED: the Components and surfaces page runs as its own app in frontend-genui/.
+const genuiFiles = import.meta.glob(
+  ["../frontend-genui/server.ts", "../frontend-genui/src/*.{ts,vue}"],
+  { query: "?raw", import: "default" },
+) as Record<string, () => Promise<string>>;
+
 const LOADERS = new Map<string, () => Promise<string>>();
 for (const [key, load] of Object.entries(frontendFiles)) {
   LOADERS.set(`frontend${key}`, load);
+}
+for (const [key, load] of Object.entries(genuiFiles)) {
+  LOADERS.set(key.replace(/^\.\.\//, ""), load);
 }
 for (const [key, load] of Object.entries(backendFiles)) {
   LOADERS.set(key.replace(/^\.\.\//, ""), load);

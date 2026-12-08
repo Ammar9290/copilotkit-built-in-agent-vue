@@ -342,6 +342,26 @@ const PAGE_DEFS: PageDefinition[] = [
     prompt: 'Write a short paragraph about why Vue composables are useful.',
     waitAfterPromptMs: 3000,
   },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces is in the React sidebar; its Vue tab
+  // runs as its own Vite app in frontend-genui/ (:5181, runtime :8482). The demo route forwards there.
+  // docStorage opens the doc on the Vue tab (the docs site keeps the chosen tab in localStorage
+  // "frontend_framework").
+  {
+    id: 'generative-ui-components',
+    name: 'Generative UI - Components and surfaces',
+    videoName: 'ComponentsAndSurfaces',
+    docPath: 'https://docs.copilotkit.ai/generative-ui/components',
+    docStorage: { frontend_framework: 'vue' },
+    route: 'generative-ui/components',
+    ...ide(
+      span('frontend-genui/src/App.vue', '<script setup', /^<\/template>/),
+      span('frontend-genui/src/main.ts', 'import { createApp }', 'createApp(App)'),
+      span('frontend-genui/server.ts', 'import { createServer }', /^\}\);/),
+      span('frontend-genui/package.json', '"dependencies": {'),
+    ),
+    prompt: 'Compare the Starter, Team, and Enterprise plans in a table',
+    waitAfterPromptMs: 4000,
+  },
   // Backend › Runtime pages: out of scope (QA-RULES §9), marked `excluded` in assignment.json, not recorded.
 ];
 

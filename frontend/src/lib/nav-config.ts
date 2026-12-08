@@ -195,6 +195,16 @@ export const NAV: NavGroup[] = [
         status: "partial",
         statusNote: "All three frontend renderer patterns work against a defineTool get_weather. The doc's TanStack backend fails (chat() needs a threadId) and names its tool weather, not get_weather.",
       },
+      // ADDED 2026-12-08 (owner's request): in the React sidebar; the page's Vue tab is built.
+      {
+        path: "/generative-ui/components",
+        hasDemo: true,
+        title: "Components and surfaces",
+        docPath: "/generative-ui/components",
+        summary: "The page's Vue tab: its own runtime (BuiltInAgent factory mode, TanStack AI) and an app whose CopilotKitProvider gets :generativeUI=\"{ ui: standardUI }\", with the chart and map plugins.",
+        status: "broken",
+        statusNote: "Every run fails with “chat() needs a threadId” (FINDINGS.md #7). Runs as its own Vite app in frontend-genui/ (:5181, runtime :8482): its main.ts plugins and provider would change every other page.",
+      },
       missing("/generative-ui/a2ui", "A2UI", "generative-ui/a2ui", ROOT_308, "Declarative"),
       missing("/generative-ui/a2ui/dynamic-schema", "Dynamic Schema A2UI", "generative-ui/a2ui/dynamic-schema", ROOT_308, "Declarative › A2UI"),
       missing("/generative-ui/a2ui/fixed-schema", "Fixed Schema A2UI", "generative-ui/a2ui/fixed-schema", ROOT_308, "Declarative › A2UI"),

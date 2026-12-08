@@ -1,0 +1,29 @@
+{
+  "name": "frontend-genui",
+  "private": true,
+  "type": "module",
+  "//": "ADDED: own Vite app for the Components and surfaces page (React sidebar, Vue tab): its main.ts plugins and provider would change every other page. Deps = Vite + Vue scaffold + the page's install lines (npm install @copilotkit/vue @copilotkit/runtime @tanstack/ai @tanstack/ai-openai; npm install -D tsx; npm install chart.js maplibre-gl).",
+  "scripts": {
+    "dev": "vite",
+    "runtime": "tsx --env-file-if-exists=../backend/.env server.ts",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@copilotkit/runtime": "^1.91.0",
+    "@copilotkit/vue": "^1.91.0",
+    "@tanstack/ai": "^1.11.0",
+    "@tanstack/ai-openai": "^1.2.1",
+    "chart.js": "^4.6.3",
+    "maplibre-gl": "^6.21.0",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/tsconfig": "^0.9.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.1"
+  }
+}

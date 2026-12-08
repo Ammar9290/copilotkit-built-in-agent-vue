@@ -2,6 +2,10 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-08 (https://docs.copilotkit.ai/generative-ui/components)
+
+- https://docs.copilotkit.ai/generative-ui/components: NEW new (+793 / -0)
+
 ## 2026-12-07
 
 - (root): LOW prose (+1 / -1)

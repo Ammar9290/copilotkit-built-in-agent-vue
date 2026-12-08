@@ -322,4 +322,23 @@ export const NOTES: Record<string, RouteNotes> = {
     demoFiles: [demo("/backend/ag-ui"), "frontend/src/components/EventLog.vue"],
     sources: [backend("The HttpAgent and the remote server", [`${A}/runtime.ts`, "backend/harness/remote-agui-server.ts"])],
   },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces, Vue tab, built in frontend-genui/.
+  "/generative-ui/components": {
+    demonstrates:
+      "The page's Vue tab as written: `server.ts` (BuiltInAgent factory mode, TanStack AI, `openaiText(\"gpt-6-luna\")`, passing on `tools` and `systemPrompts`), `main.ts` with the stylesheet and the chart and map plugins, and `App.vue` with `CopilotKitProvider :generativeUI=\"{ ui: standardUI }\"` around `CopilotChat`.",
+    tryIt: {
+      prompts: ["Compare the Starter, Team, and Enterprise plans in a table"],
+      pass: "A table component renders in the agent's reply, filling in while it streams.",
+      fail: "A plain text or markdown answer, an error, or no reply.",
+    },
+    demoFiles: [demo("/generative-ui/components"), "frontend-genui/src/App.vue", "frontend-genui/src/main.ts"],
+    sources: [backend("The page's runtime (frontend-genui/server.ts)", ["frontend-genui/server.ts"])],
+    callouts: [
+      {
+        tone: "info",
+        title: "Runs as its own app",
+        body: "The tab's main.ts and App.vue are a whole app, so they run alone in `frontend-genui/` (Vite :5181) with the page's own `server.ts` (:8482; doc: 8200). The demo link forwards there.",
+      },
+    ],
+  },
 };

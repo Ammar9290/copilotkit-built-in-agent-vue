@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/vue/built-in-agent (Vue selected, no agent backend, so the agent is CopilotKit's `BuiltInAgent`), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/vue` 1.90.0, `@copilotkit/runtime` 1.90.0, `@copilotkit/sqlite-runner` 1.90.0, `@ag-ui/client` 1.0.5, `vue` 3.5 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/vue` 1.91.0, `@copilotkit/runtime` 1.91.0, `@copilotkit/sqlite-runner` 1.91.0, `@ag-ui/client` 1.0.5, `vue` 3.5.47, `@tanstack/ai` 1.11.0 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `vite` and normal use of the page)
 
@@ -27,6 +27,12 @@ Stack: `@copilotkit/vue` 1.90.0, `@copilotkit/runtime` 1.90.0, `@copilotkit/sqli
 ### [Model Selection](https://docs.copilotkit.ai/vue/model-selection)
 **#6 The agent run finished with nothing rendered (8s in): no assistant message or UI…**
 - **Result:** the CI recording failed on 2026-12-07 (run 47824796797); previously ✅, set ❌ by the owner.
+
+### [Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
+**#7 Every run fails with "chat() needs a threadId": no table, no reply.**
+- **Doc:** Vue tab, step 2: `server.ts` with `chat({ adapter: openaiText("gpt-6-luna"), messages, systemPrompts, tools, abortController })`, after `npm install @copilotkit/vue @copilotkit/runtime @tanstack/ai @tanstack/ai-openai`; step 4 prompt "Compare the Starter, Team, and Enterprise plans in a table".
+- **Result:** the runtime logs `Agent execution failed: Error: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.` (`@tanstack/ai` 1.11.0 requires `threadId`; the page's `chat()` passes none). The chat shows the user message and nothing else (probe, two runs).
+- The page is in the React sidebar; its Vue tab runs as its own Vite app (`frontend-genui/`, :5181, runtime :8482).
 
 ## Partial (main feature works, minor defect)
 

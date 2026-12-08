@@ -4,9 +4,9 @@
   "repo": "copilotkit-built-in-agent-vue",
   "docBase": "https://docs.copilotkit.ai/vue/built-in-agent/",
   "versions": {
-    "@copilotkit/vue": "1.90.0",
-    "@copilotkit/runtime": "1.90.0",
-    "@copilotkit/sqlite-runner": "1.90.0",
+    "@copilotkit/vue": "1.91.0",
+    "@copilotkit/runtime": "1.91.0",
+    "@copilotkit/sqlite-runner": "1.91.0",
     "@ag-ui/client": "1.0.5",
     "vue": "3.5"
   },
@@ -483,6 +483,25 @@
       "probed": false,
       "links": [],
       "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+    },
+    {
+      "id": "generative-ui-components",
+      "label": "Components and surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        7
+      ],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components (React sidebar) carries Vue tab code; built from that tab.",
+        "Issue: every run fails with \"chat() needs a threadId\" (@tanstack/ai 1.x; the page's chat() passes none), so no table renders. Two probes failed. FINDINGS.md #7."
+      ],
+      "probed": true,
+      "links": []
     }
   ]
 }

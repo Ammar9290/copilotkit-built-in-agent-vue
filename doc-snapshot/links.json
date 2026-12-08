@@ -1,6 +1,6 @@
 {
  "root": "vue/built-in-agent",
- "savedAt": "2026-12-07",
+ "savedAt": "2026-12-08",
  "pages": {
   "/vue/built-in-agent": [],
   "/vue/built-in-agent/webmcp": [],
@@ -31,6 +31,7 @@
   "/vue/built-in-agent/mcp-servers": [],
   "/vue/built-in-agent/model-selection": [],
   "/vue/built-in-agent/runtime-server-adapter": [],
-  "/vue/built-in-agent/advanced-configuration": []
+  "/vue/built-in-agent/advanced-configuration": [],
+  "/generative-ui/components": []
  }
 }
