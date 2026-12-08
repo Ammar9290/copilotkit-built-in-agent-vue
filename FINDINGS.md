@@ -42,6 +42,7 @@ Stack: `@copilotkit/vue` 1.91.0, `@copilotkit/runtime` 1.91.0, `@copilotkit/sqli
 - **Result:** `BuiltInAgent` checks every other key and never `prompt`, so the browser's prompt is dropped; `model` and `temperature` overrides work.
 
 ## Minor notes
+- [Components and surfaces](https://docs.copilotkit.ai/generative-ui/components) (#7): the Vue tab's optional `npm install chart.js maplibre-gl` installs maplibre-gl 6, but `@copilotkit/vue` 1.91.0 wants the peer `maplibre-gl@^5`; every later `npm install` / `npm ci` stops on ERESOLVE (harness: `frontend-genui/.npmrc` legacy-peer-deps).
 - Threads Drawer: without a license key the drawer stays on "Loading threads…" instead of the documented locked view (licensed path works per the team QA doc).
 - Tool Call Rendering: the doc's TanStack backend tool is named `weather` while every renderer targets `get_weather`; the renderers are exercised against a harness `defineTool` agent.
 - Published types reject some doc samples (`labels` on Slots, `useHumanInTheLoop` / `useRenderTool` component props); they work at runtime and are cast with a comment.
