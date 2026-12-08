@@ -20,8 +20,10 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 
 - Ports (never 3000 / 8000):
   - **5180**: frontend (Vite; doc: 5173, via --port)
+  - **5181**: Vite for frontend-genui/ (Components and surfaces page only (React-sidebar page, Vue tab, own app))
   - **8480**: Copilot Runtime (backend/server.ts; doc: 8200, via PORT): /api/copilotkit, -single, -supersede, -sqlite, local MCP stand-ins
   - **8481**: stand-in remote AG-UI agent (backend/harness/remote-agui-server.ts; doc: 8000), HttpAgent target
+  - **8482**: Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - The Copilot Runtime is its own Node process (`backend/server.ts`, 8480); the Vite app posts to it across origins.
 - No agent process: BuiltInAgent runs inside the runtime and calls the model (openai:gpt-6-luna, as the docs write it).

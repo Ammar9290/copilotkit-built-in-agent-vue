@@ -95,7 +95,7 @@ jobs:
         if: ${{ !inputs.use_lockfile }}
         env:
           UV_PYTHON_DOWNLOADS: never
-        run: node .qa/tools/versions.mjs --npm=backend,frontend --uv= --out=plan-out || echo "::warning::versions step crashed; shards install the committed lockfiles"
+        run: node .qa/tools/versions.mjs --npm=backend,frontend,frontend-genui --uv= --out=plan-out || echo "::warning::versions step crashed; shards install the committed lockfiles"
       - name: Restore page durations from earlier runs (shard balancing)
         uses: actions/cache/restore@v4
         with:
@@ -300,6 +300,7 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
+            frontend-genui/package-lock.json
             autorecorder/package-lock.json
 
       # uv from PyPI: astral-sh/setup-uv kept failing on runners (504 on the release lookup,
@@ -322,14 +323,15 @@ jobs:
           path: |
             backend/node_modules
             frontend/node_modules
+            frontend-genui/node_modules
             autorecorder/node_modules
             ~/.cache/ms-playwright
-          key: nm-${{ runner.os }}-node22-v1-${{ hashFiles('backend/package-lock.json', 'frontend/package-lock.json', 'autorecorder/package-lock.json') }}
+          key: nm-${{ runner.os }}-node22-v1-${{ hashFiles('backend/package-lock.json', 'frontend/package-lock.json', 'frontend-genui/package-lock.json', 'autorecorder/package-lock.json') }}
       - name: Install dependencies
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          for d in backend frontend autorecorder; do
+          for d in backend frontend frontend-genui autorecorder; do
             if [ "${{ steps.nm-cache.outputs.cache-hit }}" = "true" ] && [ -d "$d/node_modules" ]; then echo "$d: node_modules from cache"; continue; fi
             if [ -f "$d/package-lock.json" ]; then npm ci --prefix "$d" --no-audit --no-fund
             else npm install --prefix "$d" --no-audit --no-fund; fi
@@ -360,7 +362,7 @@ jobs:
           set -euo pipefail
           mkdir -p logs
           nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8480/api/copilotkit/info 5180/; do
+          for hp in 8480/api/copilotkit/info 5180/ 5181/ 8482/api/copilotkit/info; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10
@@ -455,6 +457,7 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
+            frontend-genui/package-lock.json
             autorecorder/package-lock.json
 
       # uv from PyPI: astral-sh/setup-uv kept failing on runners (504 on the release lookup,
@@ -477,14 +480,15 @@ jobs:
           path: |
             backend/node_modules
             frontend/node_modules
+            frontend-genui/node_modules
             autorecorder/node_modules
             ~/.cache/ms-playwright
-          key: nm-${{ runner.os }}-node22-v1-${{ hashFiles('backend/package-lock.json', 'frontend/package-lock.json', 'autorecorder/package-lock.json') }}
+          key: nm-${{ runner.os }}-node22-v1-${{ hashFiles('backend/package-lock.json', 'frontend/package-lock.json', 'frontend-genui/package-lock.json', 'autorecorder/package-lock.json') }}
       - name: Install dependencies
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          for d in backend frontend autorecorder; do
+          for d in backend frontend frontend-genui autorecorder; do
             if [ "${{ steps.nm-cache.outputs.cache-hit }}" = "true" ] && [ -d "$d/node_modules" ]; then echo "$d: node_modules from cache"; continue; fi
             if [ -f "$d/package-lock.json" ]; then npm ci --prefix "$d" --no-audit --no-fund
             else npm install --prefix "$d" --no-audit --no-fund; fi
@@ -515,7 +519,7 @@ jobs:
           set -euo pipefail
           mkdir -p logs
           nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8480/api/copilotkit/info 5180/; do
+          for hp in 8480/api/copilotkit/info 5180/ 5181/ 8482/api/copilotkit/info; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10
@@ -624,6 +628,7 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
+            frontend-genui/package-lock.json
             autorecorder/package-lock.json
 
       # uv from PyPI: astral-sh/setup-uv kept failing on runners (504 on the release lookup,
@@ -646,14 +651,15 @@ jobs:
           path: |
             backend/node_modules
             frontend/node_modules
+            frontend-genui/node_modules
             autorecorder/node_modules
             ~/.cache/ms-playwright
-          key: nm-${{ runner.os }}-node22-v1-${{ hashFiles('backend/package-lock.json', 'frontend/package-lock.json', 'autorecorder/package-lock.json') }}
+          key: nm-${{ runner.os }}-node22-v1-${{ hashFiles('backend/package-lock.json', 'frontend/package-lock.json', 'frontend-genui/package-lock.json', 'autorecorder/package-lock.json') }}
       - name: Install dependencies
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          for d in backend frontend autorecorder; do
+          for d in backend frontend frontend-genui autorecorder; do
             if [ "${{ steps.nm-cache.outputs.cache-hit }}" = "true" ] && [ -d "$d/node_modules" ]; then echo "$d: node_modules from cache"; continue; fi
             if [ -f "$d/package-lock.json" ]; then npm ci --prefix "$d" --no-audit --no-fund
             else npm install --prefix "$d" --no-audit --no-fund; fi
@@ -684,7 +690,7 @@ jobs:
           set -euo pipefail
           mkdir -p logs
           nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8480/api/copilotkit/info 5180/; do
+          for hp in 8480/api/copilotkit/info 5180/ 5181/ 8482/api/copilotkit/info; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10
