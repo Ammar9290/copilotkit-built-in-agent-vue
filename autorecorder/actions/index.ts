@@ -60,6 +60,15 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'built-in-agent-model-selection': vue.runModelSelectionAction,
   'built-in-agent-advanced-configuration': vue.runAdvancedConfigurationAction,
   'multi-agent-subagents': vue.runSubagentsAction,
+  // ADDED 2026-12-08: Components and surfaces sub-pages (frontend-genui/src/subpages/).
+  'generative-ui-components-surfaces': vue.runGenuiSurfaceAction,
+  'generative-ui-components-catalogs': vue.runGenuiSurfaceAction,
+  'generative-ui-components-standard-catalog': vue.runGenuiSurfaceAction,
+  'generative-ui-components-state-and-actions': vue.runGenuiSurfaceAction,
+  'generative-ui-components-theming': vue.runGenuiSurfaceAction,
+  'generative-ui-components-transports': vue.runGenuiSurfaceAction,
+  'generative-ui-components-markdown-mode': vue.runGenuiSurfaceAction,
+  'generative-ui-components-from-a2ui': vue.runGenuiSurfaceAction,
 };
 
 export async function executePageAction(

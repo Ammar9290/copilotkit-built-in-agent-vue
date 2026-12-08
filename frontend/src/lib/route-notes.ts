@@ -341,4 +341,148 @@ export const NOTES: Record<string, RouteNotes> = {
       },
     ],
   },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces sub-page, Vue tab, built in frontend-genui/.
+  "/generative-ui/components/surfaces": {
+    demonstrates:
+      "Page targets with `GenerativeUISurface`: `featured` (shopUI, only ProductGrid/ProductCard, the app's row as the default-slot fallback), `recommendations-<id>`, and `sidebar-notes` without auto-scroll, under the error-boundary provider (RetryFallback + onError).",
+    tryIt: {
+      prompts: ["Show three running shoes under $100 in the Featured Products row (make up names, prices and image URLs)"],
+      pass: "A ProductGrid of ProductCards replaces the app's row in Featured Products.",
+      fail: "No surface, an error, or no reply.",
+    },
+    demoFiles: [demo("/generative-ui/components/surfaces"), "frontend-genui/src/pages/surfaces/components/FeaturedProducts.vue", "frontend-genui/src/pages/surfaces/Providers.vue", "frontend-genui/src/pages/surfaces/SurfacesDemo.vue"],
+    callouts: [
+      {
+        tone: "info",
+        title: "Runs in frontend-genui/",
+        body: "The sub-pages run in `frontend-genui/` (Vite :5181/surfaces) next to the Components and surfaces page; their `runtime-url=\"/api/copilotkit\"` is proxied to `backend/server.ts` (:8480). The demo link forwards there.",
+      },
+    ],
+  },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces sub-page, Vue tab, built in frontend-genui/.
+  "/generative-ui/components/catalogs": {
+    demonstrates:
+      "`createGenerativeUI` with SFC components (ProductGrid, ProductCard), combined catalogs (`extends`), zod vs Valibot props, and `exportA2UICatalog` (shown in the browser in place of `fs.writeFileSync`).",
+    tryIt: {
+      prompts: ["Show me three running shoes in a product grid"],
+      pass: "A ProductGrid with ProductCards renders in the reply.",
+      fail: "No surface, an error, or no reply.",
+    },
+    demoFiles: [demo("/generative-ui/components/catalogs"), "frontend-genui/src/pages/catalogs/shop-ui.ts", "frontend-genui/src/pages/catalogs/components/ProductGrid.vue", "frontend-genui/src/pages/catalogs/components/ProductCard.vue", "frontend-genui/src/pages/catalogs/ExportView.vue"],
+    callouts: [
+      {
+        tone: "info",
+        title: "Runs in frontend-genui/",
+        body: "The sub-pages run in `frontend-genui/` (Vite :5181/catalogs) next to the Components and surfaces page; their `runtime-url=\"/api/copilotkit\"` is proxied to `backend/server.ts` (:8480). The demo link forwards there.",
+      },
+    ],
+  },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces sub-page, Vue tab, built in frontend-genui/.
+  "/generative-ui/components/standard-catalog": {
+    demonstrates:
+      "`standardUI` as it is, `extends` with your own component, `omit`, and `overrides` (Card → MyCard).",
+    tryIt: {
+      prompts: ["Build a pricing configurator: a seats slider, an annual-billing checkbox and the computed total"],
+      pass: "Standard components (slider, checkbox, text) render in the reply.",
+      fail: "No surface, an error, or no reply.",
+    },
+    demoFiles: [demo("/generative-ui/components/standard-catalog"), "frontend-genui/src/pages/standard-catalog/Providers.vue", "frontend-genui/src/pages/standard-catalog/extends.ts", "frontend-genui/src/pages/standard-catalog/omit.ts", "frontend-genui/src/pages/standard-catalog/overrides.ts"],
+    callouts: [
+      {
+        tone: "info",
+        title: "Runs in frontend-genui/",
+        body: "The sub-pages run in `frontend-genui/` (Vite :5181/standard-catalog) next to the Components and surfaces page; their `runtime-url=\"/api/copilotkit\"` is proxied to `backend/server.ts` (:8480). The demo link forwards there.",
+      },
+    ],
+  },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces sub-page, Vue tab, built in frontend-genui/.
+  "/generative-ui/components/state-and-actions": {
+    demonstrates:
+      "`state` + `bind` with `useGenerativeUIState`, `functions` with `useGenerativeUIFunction`, an event sent to the agent (onChoose), and a writable prop via `defineModel`.",
+    tryIt: {
+      prompts: ["Show a ProductCard for productId p1 named Trail Runner"],
+      pass: "A ProductCard renders with In cart bound to the app cart; adding p1 from the app updates it.",
+      fail: "No surface, an error, or no reply.",
+    },
+    demoFiles: [demo("/generative-ui/components/state-and-actions"), "frontend-genui/src/pages/state-and-actions/state/shop-ui.ts", "frontend-genui/src/pages/state-and-actions/state/CartState.vue", "frontend-genui/src/pages/state-and-actions/functions/CartActions.vue", "frontend-genui/src/pages/state-and-actions/functions/components/ProductCard.vue"],
+    callouts: [
+      {
+        tone: "info",
+        title: "Runs in frontend-genui/",
+        body: "The sub-pages run in `frontend-genui/` (Vite :5181/state-and-actions) next to the Components and surfaces page; their `runtime-url=\"/api/copilotkit\"` is proxied to `backend/server.ts` (:8480). The demo link forwards there.",
+      },
+    ],
+  },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces sub-page, Vue tab, built in frontend-genui/.
+  "/generative-ui/components/theming": {
+    demonstrates:
+      "The `theme` option (accent, font, radius), a typed `GenerativeUITheme`, per-mode colors, `mapStyle`, and CSS variables on `.a2ui-surface`.",
+    tryIt: {
+      prompts: ["Show a card with a slider for seats, a checkbox and a primary button"],
+      pass: "The surface uses the amber accent (#d97706).",
+      fail: "No surface, an error, or no reply.",
+    },
+    demoFiles: [demo("/generative-ui/components/theming"), "frontend-genui/src/pages/theming/Providers.vue", "frontend-genui/src/pages/theming/theme.ts", "frontend-genui/src/pages/theming/demos/DarkDemo.vue", "frontend-genui/src/pages/theming/theming.css"],
+    callouts: [
+      {
+        tone: "info",
+        title: "Runs in frontend-genui/",
+        body: "The sub-pages run in `frontend-genui/` (Vite :5181/theming) next to the Components and surfaces page; their `runtime-url=\"/api/copilotkit\"` is proxied to `backend/server.ts` (:8480). The demo link forwards there.",
+      },
+    ],
+  },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces sub-page, Vue tab, built in frontend-genui/.
+  "/generative-ui/components/transports": {
+    demonstrates:
+      "Tool transport (default), markdown transport, `agentIds`, and the runtime option `generativeUI: true` (backend/server.ts).",
+    tryIt: {
+      prompts: ["Compare the Starter ($9), Team ($29) and Enterprise ($99) plans in a table"],
+      pass: "A table component renders in the reply.",
+      fail: "No surface, an error, or no reply.",
+    },
+    demoFiles: [demo("/generative-ui/components/transports"), "frontend-genui/src/pages/transports/ToolTransport.vue", "frontend-genui/src/pages/transports/MarkdownTransport.vue", "frontend-genui/src/pages/transports/OnlySomeAgents.vue", "frontend-genui/src/pages/transports/RuntimeTrue.vue"],
+    callouts: [
+      {
+        tone: "info",
+        title: "Runs in frontend-genui/",
+        body: "The sub-pages run in `frontend-genui/` (Vite :5181/transports) next to the Components and surfaces page; their `runtime-url=\"/api/copilotkit\"` is proxied to `backend/server.ts` (:8480). The demo link forwards there.",
+      },
+    ],
+  },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces sub-page, Vue tab, built in frontend-genui/.
+  "/generative-ui/components/markdown-mode": {
+    demonstrates:
+      "`transport: 'markdown'`: the agent writes ```a2ui blocks that render as surfaces in the reply or in a page target; `sendContext: false`.",
+    tryIt: {
+      prompts: ["Give me a plan estimator with a seats slider and the monthly price"],
+      pass: "A surface renders inside the reply text.",
+      fail: "No surface, an error, or no reply.",
+    },
+    demoFiles: [demo("/generative-ui/components/markdown-mode"), "frontend-genui/src/pages/markdown-mode/App.vue", "frontend-genui/src/pages/markdown-mode/demos/TargetDemo.vue", "frontend-genui/src/pages/markdown-mode/demos/OwnPromptDemo.vue"],
+    callouts: [
+      {
+        tone: "info",
+        title: "Runs in frontend-genui/",
+        body: "The sub-pages run in `frontend-genui/` (Vite :5181/markdown-mode) next to the Components and surfaces page; their `runtime-url=\"/api/copilotkit\"` is proxied to `backend/server.ts` (:8480). The demo link forwards there.",
+      },
+    ],
+  },
+  // ADDED 2026-12-08 (owner's request): Components and surfaces sub-page, Vue tab, built in frontend-genui/.
+  "/generative-ui/components/from-a2ui": {
+    demonstrates:
+      "The \"After\" provider with the converted flights catalog (standardUI + Airport + Arrow).",
+    tryIt: {
+      prompts: ["Show my flight from SFO (San Francisco) to JFK (New York): two Airports with an Arrow between them, in a Row"],
+      pass: "Two Airport components with an Arrow between them render in the reply.",
+      fail: "No surface, an error, or no reply.",
+    },
+    demoFiles: [demo("/generative-ui/components/from-a2ui"), "frontend-genui/src/pages/from-a2ui/app-ui.ts", "frontend-genui/src/pages/from-a2ui/AfterDemo.vue"],
+    callouts: [
+      {
+        tone: "info",
+        title: "Runs in frontend-genui/",
+        body: "The sub-pages run in `frontend-genui/` (Vite :5181/from-a2ui) next to the Components and surfaces page; their `runtime-url=\"/api/copilotkit\"` is proxied to `backend/server.ts` (:8480). The demo link forwards there.",
+      },
+    ],
+  },
 };

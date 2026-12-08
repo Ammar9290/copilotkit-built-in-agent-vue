@@ -32,6 +32,14 @@
   "/vue/built-in-agent/model-selection": [],
   "/vue/built-in-agent/runtime-server-adapter": [],
   "/vue/built-in-agent/advanced-configuration": [],
-  "/generative-ui/components": []
+  "/generative-ui/components": [],
+  "/generative-ui/components/surfaces": [],
+  "/generative-ui/components/catalogs": [],
+  "/generative-ui/components/standard-catalog": [],
+  "/generative-ui/components/state-and-actions": [],
+  "/generative-ui/components/theming": [],
+  "/generative-ui/components/transports": [],
+  "/generative-ui/components/markdown-mode": [],
+  "/generative-ui/components/from-a2ui": []
  }
 }

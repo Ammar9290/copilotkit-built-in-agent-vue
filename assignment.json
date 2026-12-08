@@ -502,6 +502,146 @@
       ],
       "probed": true,
       "links": []
+    },
+    {
+      "id": "generative-ui-components-surfaces",
+      "label": "Surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/surfaces",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/surfaces (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probes 2/2 pass (2026-12-08), in frontend-genui/src/subpages (Vite :5181/<sub>); runtime backend/server.ts :8480 (the quickstart's BuiltInAgent) via the Vite proxy.",
+        "Local probes 4/4 pass (2026-12-08). Prompt chosen so the model fills the featured target without asking for data: \"Show three running shoes under $100 in the Featured Products row (make up names, prices and image URLs)\"."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-catalogs",
+      "label": "Catalogs",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/catalogs",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/catalogs (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probes 2/2 pass (2026-12-08), in frontend-genui/src/subpages (Vite :5181/<sub>); runtime backend/server.ts :8480 (the quickstart's BuiltInAgent) via the Vite proxy."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-standard-catalog",
+      "label": "Standard catalog",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/standard-catalog",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/standard-catalog (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probes 2/2 pass (2026-12-08), in frontend-genui/src/subpages (Vite :5181/<sub>); runtime backend/server.ts :8480 (the quickstart's BuiltInAgent) via the Vite proxy."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-state-and-actions",
+      "label": "State and actions",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/state-and-actions",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/state-and-actions (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probes 2/2 pass (2026-12-08), in frontend-genui/src/subpages (Vite :5181/<sub>); runtime backend/server.ts :8480 (the quickstart's BuiltInAgent) via the Vite proxy.",
+        "Prompt names the productId so the bound card renders without a lookup: \"Show a ProductCard for productId p1 named Trail Runner\"."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-theming",
+      "label": "Theming",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/theming",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/theming (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probes 2/2 pass (2026-12-08), in frontend-genui/src/subpages (Vite :5181/<sub>); runtime backend/server.ts :8480 (the quickstart's BuiltInAgent) via the Vite proxy."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-transports",
+      "label": "Transports",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/transports",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/transports (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probes 2/2 pass (2026-12-08), in frontend-genui/src/subpages (Vite :5181/<sub>); runtime backend/server.ts :8480 (the quickstart's BuiltInAgent) via the Vite proxy.",
+        "Prompt gives the prices so the model renders a table instead of asking: \"Compare the Starter ($9), Team ($29) and Enterprise ($99) plans in a table\"."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-markdown-mode",
+      "label": "Markdown mode",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/markdown-mode",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/markdown-mode (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probes 2/2 pass (2026-12-08), in frontend-genui/src/subpages (Vite :5181/<sub>); runtime backend/server.ts :8480 (the quickstart's BuiltInAgent) via the Vite proxy."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-from-a2ui",
+      "label": "Adopt from A2UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/generative-ui/components/from-a2ui",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/generative-ui/components/from-a2ui (React sidebar) carries Vue tab code; built from that tab.",
+        "Local probes 2/2 pass (2026-12-08), in frontend-genui/src/subpages (Vite :5181/<sub>); runtime backend/server.ts :8480 (the quickstart's BuiltInAgent) via the Vite proxy.",
+        "Undefined z / Airport / Arrow in the After catalog: minor note in FINDINGS.md; ADDED import + stand-ins."
+      ],
+      "probed": true,
+      "links": []
     }
   ]
 }

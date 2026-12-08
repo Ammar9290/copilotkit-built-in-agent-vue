@@ -21,7 +21,7 @@ const backendFiles = import.meta.glob(
 
 // ADDED: the Components and surfaces page runs as its own app in frontend-genui/.
 const genuiFiles = import.meta.glob(
-  ["../frontend-genui/server.ts", "../frontend-genui/src/*.{ts,vue}"],
+  ["../frontend-genui/server.ts", "../frontend-genui/vite.config.ts", "../frontend-genui/src/**/*.{ts,vue,css}"],
   { query: "?raw", import: "default" },
 ) as Record<string, () => Promise<string>>;
 

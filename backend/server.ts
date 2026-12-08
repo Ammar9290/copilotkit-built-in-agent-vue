@@ -11,6 +11,7 @@
  *   /api/copilotkit-single     the same runtime, `mode: "single-route"` (Runtime HTTP endpoints)
  *   /api/copilotkit-supersede  InMemoryAgentRunner({ onConcurrentRun: "supersede" }) (AgentRunner)
  *   /api/copilotkit-sqlite     SqliteAgentRunner({ dbPath: "./data/threads.db" }) (AgentRunner)
+ *   /api/copilotkit-genui-transports  `generativeUI: true` (Components and surfaces › Transports)
  *   /mcp/staging, /mcp/production   local MCP servers (MCP Servers)
  *   /harness/*                 read-only probes for the test pages
  * plus a stand-in remote AG-UI agent on :8000 (Connect AG-UI agents).
@@ -70,11 +71,21 @@ const sqliteRuntime = new CopilotRuntime({
   runner: new SqliteAgentRunner({ dbPath: "./data/threads.db" }),
 });
 
+// ADDED 2026-12-08: Components and surfaces › Transports (React sidebar, Vue tab), "Tool transport":
+// the runtime option `generativeUI: true` adds render_ui to every run. The page's snippet is
+// `new CopilotRuntime({ agents: { default: agent }, generativeUI: true })`; `agent` is the quickstart's.
+const genuiTransportsRuntime = new CopilotRuntime({
+  agents: { default: new BuiltInAgent({ model: MODEL, prompt: "You are a helpful assistant for a Vue app." }) },
+  generativeUI: true,
+});
+
 // ── Handlers ─────────────────────────────────────────────────────────────────
 const handlers: [string, ReturnType<typeof createCopilotNodeListener>][] = [
   ["/api/copilotkit-single", createCopilotNodeListener({ runtime, basePath: "/api/copilotkit-single", mode: "single-route", cors: true })],
   ["/api/copilotkit-supersede", createCopilotNodeListener({ runtime: supersedeRuntime, basePath: "/api/copilotkit-supersede", cors: true })],
   ["/api/copilotkit-sqlite", createCopilotNodeListener({ runtime: sqliteRuntime, basePath: "/api/copilotkit-sqlite", cors: true })],
+  // ADDED 2026-12-08: Components and surfaces › Transports (generativeUI: true).
+  ["/api/copilotkit-genui-transports", createCopilotNodeListener({ runtime: genuiTransportsRuntime, basePath: "/api/copilotkit-genui-transports", cors: true })],
   ["/api/copilotkit", createCopilotNodeListener({ runtime, basePath: "/api/copilotkit", cors: true })],
 ];
 

@@ -2,7 +2,7 @@
   "name": "frontend-genui",
   "private": true,
   "type": "module",
-  "//": "ADDED: own Vite app for the Components and surfaces page (React sidebar, Vue tab): its main.ts plugins and provider would change every other page. Deps = Vite + Vue scaffold + the page's install lines (npm install @copilotkit/vue @copilotkit/runtime @tanstack/ai @tanstack/ai-openai; npm install -D tsx; npm install chart.js maplibre-gl).",
+  "//": "ADDED: own Vite app for the Components and surfaces page (React sidebar, Vue tab): its main.ts plugins and provider would change every other page. Deps = Vite + Vue scaffold + the page's install lines (npm install @copilotkit/vue @copilotkit/runtime @tanstack/ai @tanstack/ai-openai; npm install -D tsx; npm install chart.js maplibre-gl). ADDED 2026-12-08 for the sub-pages (src/subpages/): zod (imported by every catalog snippet, install never shown), valibot + @valibot/to-json-schema (Catalogs › Pick a schema library).",
   "scripts": {
     "dev": "vite",
     "runtime": "tsx --env-file-if-exists=../backend/.env server.ts",
@@ -13,9 +13,12 @@
     "@copilotkit/vue": "^1.91.0",
     "@tanstack/ai": "^1.11.0",
     "@tanstack/ai-openai": "^1.2.1",
+    "@valibot/to-json-schema": "^1.8.1",
     "chart.js": "^4.6.3",
     "maplibre-gl": "^6.21.0",
-    "vue": "^3.5.47"
+    "valibot": "^1.6.0",
+    "vue": "^3.5.47",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
