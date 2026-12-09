@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/vue/built-in-agent (Vue selected, no agent backend, so the agent is CopilotKit's `BuiltInAgent`), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/vue` 1.91.0, `@copilotkit/runtime` 1.91.0, `@copilotkit/sqlite-runner` 1.91.0, `@ag-ui/client` 1.0.5, `vue` 3.5.47, `@tanstack/ai` 1.11.0 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/vue` 1.92.0, `@copilotkit/runtime` 1.92.0, `@copilotkit/sqlite-runner` 1.92.0, `@ag-ui/client` 1.0.5, `vue` 3.5.47, `@tanstack/ai` 1.11.0 · `BuiltInAgent`, model `openai:gpt-6-luna` · Node 24.19.0, npm 11.17.0 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `vite` and normal use of the page)
 

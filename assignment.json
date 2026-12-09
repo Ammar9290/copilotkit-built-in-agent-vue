@@ -4,9 +4,9 @@
   "repo": "copilotkit-built-in-agent-vue",
   "docBase": "https://docs.copilotkit.ai/vue/built-in-agent/",
   "versions": {
-    "@copilotkit/vue": "1.91.0",
-    "@copilotkit/runtime": "1.91.0",
-    "@copilotkit/sqlite-runner": "1.91.0",
+    "@copilotkit/vue": "1.92.0",
+    "@copilotkit/runtime": "1.92.0",
+    "@copilotkit/sqlite-runner": "1.92.0",
     "@ag-ui/client": "1.0.5",
     "vue": "3.5"
   },
