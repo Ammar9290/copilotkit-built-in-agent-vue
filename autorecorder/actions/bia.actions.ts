@@ -284,6 +284,10 @@ export const runHitlAction = stepsHandler('HITL Overview', [
 export const runRenderingInAppAction = stepsHandler('Render agent state in your app', [
   {
     prompt: 0,
+    // CHANGED 2026-12-09: on CopilotKit 1.92.0 the agent updates the canvas with no chat text, so a
+    // chat-reply wait failed working takes. The canvas item turning done is the answer (waited 30 s).
+    awaitReply: false,
+    waitMs: 1000,
     expect: { selector: '[data-testid="canvas"] li:nth-child(2)[data-done="true"]', why: 'the prototype item never turned data-done=true on the canvas' },
   },
 ]);
