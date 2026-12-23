@@ -48,3 +48,13 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 - https://docs.copilotkit.ai/shared-state/rendering-in-app: NEW new (+147 / -0)
 - https://docs.copilotkit.ai/human-in-the-loop/governed-actions: NEW new (+288 / -0)
 - sidebar: baseline saved (35 pages)
+
+## 2026-12-23 (human-in-the-loop/useInterrupt, human-in-the-loop/headless, backend/copilot-runtime, backend/runtime-endpoints, backend/custom-agent, backend/agent-runner, backend/ag-ui)
+
+- backend/agent-runner: NEW new (+294 / -0)
+- human-in-the-loop/useInterrupt: NEW new (+91 / -0)
+- human-in-the-loop/headless: NEW new (+19 / -0)
+- backend/custom-agent: NEW new (+557 / -0)
+- backend/copilot-runtime: NEW new (+341 / -0)
+- backend/runtime-endpoints: NEW new (+625 / -0)
+- backend/ag-ui: NEW new (+72 / -0)

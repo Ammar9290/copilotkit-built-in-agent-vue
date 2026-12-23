@@ -1,6 +1,6 @@
 {
  "root": "vue/built-in-agent",
- "savedAt": "2026-12-09",
+ "savedAt": "2026-12-23",
  "pages": {
   "/vue/built-in-agent": [],
   "/vue/built-in-agent/webmcp": [],
@@ -40,6 +40,11 @@
   "/generative-ui/components/theming": [],
   "/generative-ui/components/transports": [],
   "/generative-ui/components/markdown-mode": [],
-  "/generative-ui/components/from-a2ui": []
+  "/generative-ui/components/from-a2ui": [],
+  "/vue/built-in-agent/backend/runtime-endpoints": [],
+  "/vue/built-in-agent/backend/copilot-runtime": [],
+  "/vue/built-in-agent/backend/custom-agent": [],
+  "/vue/built-in-agent/backend/agent-runner": [],
+  "/vue/built-in-agent/backend/ag-ui": []
  }
 }

@@ -507,14 +507,110 @@ const PAGE_DEFS: PageDefinition[] = [
     prompt: "Show my flight from SFO (San Francisco) to JFK (New York): two Airports with an Arrow between them, in a Row",
     waitAfterPromptMs: 4000,
   },
-  // Backend › Runtime pages: out of scope (QA-RULES §9), marked `excluded` in assignment.json, not recorded.
+  // ADDED 2026-12-23 (owner's page list). Appended after the existing pages so every earlier clip
+  // keeps its number. The two interrupt pages pass only if the interrupt panel itself appears.
+  {
+    id: 'human-in-the-loop-useInterrupt',
+    name: 'Interactivity - Pausing the Agent for Input',
+    videoName: 'PausingtheAgentforInput',
+    docPath: 'human-in-the-loop/useInterrupt',
+    route: 'human-in-the-loop/useInterrupt',
+    ...ide(
+      span(`${DEMOS}/interrupts/ApprovalPanel.vue`, '<script setup', /^<\/template>/),
+      span(`${DEMOS}/interrupts/MultiInterrupt.vue`, '<script setup', /^<\/template>/),
+      template(demo('human-in-the-loop/useInterrupt')),
+    ),
+    prompt: 'Pay invoice INV-1042 for $1,250 to Acme Corp. This payment needs my approval first.',
+    waitAfterPromptMs: 3000,
+  },
+  {
+    id: 'human-in-the-loop-headless',
+    name: 'Interactivity - Headless Interrupts',
+    videoName: 'HeadlessInterrupts',
+    docPath: 'human-in-the-loop/headless',
+    route: 'human-in-the-loop/headless',
+    ...ide(template(demo('human-in-the-loop/headless')), span(`${DEMOS}/interrupts/ApprovalPanel.vue`, '<script setup', /^<\/template>/)),
+    prompt: 'Pay invoice INV-1042 for $1,250 to Acme Corp. This payment needs my approval first.',
+    waitAfterPromptMs: 3000,
+  },
+  // ADDED 2026-12-23: Backend › Runtime pages, out of the QA-RULES §9 exclusion by the owner's decision.
+  {
+    id: 'backend-copilot-runtime',
+    name: 'Backend - Copilot Runtime',
+    videoName: 'CopilotRuntime',
+    docPath: 'backend/copilot-runtime',
+    route: 'backend/copilot-runtime',
+    ...ide(
+      span(SERVER, 'const runtime = new CopilotRuntime({'),
+      span(SERVER, '["/api/copilotkit", createCopilotNodeListener'),
+      script(`${DEMOS}/runtime/HeaderForwarding.vue`),
+      script(`${DEMOS}/runtime/DirectAgent.vue`),
+    ),
+    prompt: 'Who are you? Answer in one short sentence.',
+    waitAfterPromptMs: 2500,
+  },
+  {
+    id: 'backend-runtime-endpoints',
+    name: 'Backend - Runtime HTTP endpoints',
+    videoName: 'RuntimeHTTPendpoints',
+    docPath: 'backend/runtime-endpoints',
+    route: 'backend/runtime-endpoints',
+    ...ide(
+      span(SERVER, '["/api/copilotkit-single", createCopilotNodeListener'),
+      template(demo('backend/runtime-endpoints')),
+      script(`${DEMOS}/runtime/EndpointProbe.vue`),
+    ),
+    prompt: 'Say hello in five words.',
+    waitAfterPromptMs: 2500,
+  },
+  {
+    id: 'backend-custom-agent',
+    name: 'Backend - Use any model router',
+    videoName: 'Useanymodelrouter',
+    docPath: 'backend/custom-agent',
+    route: 'backend/custom-agent',
+    ...ide(span(`${A}/routers.ts`, 'export function routerAgents('), script(`${DEMOS}/routers/RouterHelpers.vue`)),
+    prompt: 'Say hello in five words.',
+    prompts: [
+      'Say hello in five words.',
+      'Change the page color to teal using your tool.',
+      'What is the active workspace?',
+      'What is 17 times 23? Think it through, then give the number.',
+    ],
+    waitAfterPromptMs: 2500,
+  },
+  {
+    id: 'backend-agent-runner',
+    name: 'Backend - AgentRunner and persistence',
+    videoName: 'AgentRunnerandpersistence',
+    docPath: 'backend/agent-runner',
+    route: 'backend/agent-runner',
+    ...ide(
+      span(`${A}/runtime.ts`, 'export class MyRunner extends InMemoryAgentRunner {'),
+      span(SERVER, 'const supersedeRuntime = new CopilotRuntime({'),
+      span(SERVER, 'const sqliteRuntime = new CopilotRuntime({'),
+      script(`${DEMOS}/runtime/RunnerProbe.vue`),
+    ),
+    prompt: 'Say hello in five words.',
+    waitAfterPromptMs: 2500,
+  },
+  {
+    id: 'backend-ag-ui',
+    name: 'Backend - Connect AG-UI agents',
+    videoName: 'ConnectAGUIagents',
+    docPath: 'backend/ag-ui',
+    route: 'backend/ag-ui',
+    ...ide(script('frontend/src/components/EventLog.vue'), span(`${A}/runtime.ts`, 'export function aguiAgents()')),
+    prompt: 'Say hello in five words.',
+    prompts: ['Say hello in five words.', 'Who are you? Answer in one sentence.', 'What is the weather in Paris?'],
+    waitAfterPromptMs: 2500,
+  },
 ];
 
 /** Pages that are built but not filmed (not ✅ in assignment.json). */
 export const SKIP_RECORDING: Record<string, string> = {
   'built-in-agent-advanced-configuration': '⚠️ prompt override silently ignored (FINDINGS.md #2)',
   'multi-agent-subagents': '❌ code missing in docs (FINDINGS.md #1)',
-  'mcp-apps': 'doc page removed 2026-12-02',
 };
 
 export const PAGES = definePages(withPackageJson(PAGE_DEFS));

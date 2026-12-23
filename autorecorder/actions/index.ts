@@ -69,6 +69,14 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'generative-ui-components-transports': vue.runGenuiSurfaceAction,
   'generative-ui-components-markdown-mode': vue.runGenuiSurfaceAction,
   'generative-ui-components-from-a2ui': vue.runGenuiSurfaceAction,
+  // ADDED 2026-12-23 (owner's page list): the two interrupt pages and five Backend › Runtime pages.
+  'human-in-the-loop-useInterrupt': vue.runUseInterruptAction,
+  'human-in-the-loop-headless': vue.runHeadlessInterruptsAction,
+  'backend-copilot-runtime': vue.runCopilotRuntimeAction,
+  'backend-runtime-endpoints': vue.runRuntimeEndpointsAction,
+  'backend-custom-agent': vue.runModelRouterAction,
+  'backend-agent-runner': vue.runAgentRunnerAction,
+  'backend-ag-ui': vue.runAgUiAction,
 };
 
 export async function executePageAction(

@@ -303,6 +303,38 @@ export const runGovernedActionsAction = stepsHandler('Governed Action Approval U
   },
 ]);
 
+// ADDED: 2026-12-23, Pausing the Agent for Input. A text reply is not enough: the page's main
+// feature is the useInterrupt panel, so the run passes only if its Approve button appears, and
+// then the click resumes the run.
+export const runUseInterruptAction = stepsHandler('Pausing the Agent for Input', [
+  {
+    prompt: 0,
+    awaitReply: false,
+    waitMs: 1000,
+    expect: {
+      selector: '[data-testid="approval-panel"] section button:has-text("Approve")',
+      why: 'no interrupt: the run never ended with an AG-UI interrupt, so useInterrupt\'s ApprovalPanel never rendered (the page says interrupts are unavailable on the Built-in Agent)',
+      timeoutMs: 45000,
+    },
+    run: clickAndAwaitReply('Approve', 3000),
+  },
+]);
+
+// ADDED: 2026-12-23, Headless Interrupts: the pending request must show in the panel outside the chat.
+export const runHeadlessInterruptsAction = stepsHandler('Headless Interrupts', [
+  {
+    prompt: 0,
+    awaitReply: false,
+    waitMs: 1000,
+    expect: {
+      selector: '[data-testid="headless-interrupt"] section button:has-text("Approve")',
+      why: 'nothing pending: no interrupt reached the headless panel outside the chat (the page says interrupts are unavailable on the Built-in Agent)',
+      timeoutMs: 45000,
+    },
+    run: clickAndAwaitReply('Approve', 3000),
+  },
+]);
+
 // ── Agent capabilities ─────────────────────────────────────────────────────
 
 export const runServerToolsAction = stepsHandler('Server Tools', [

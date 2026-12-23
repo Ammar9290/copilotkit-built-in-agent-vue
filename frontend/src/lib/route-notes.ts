@@ -192,6 +192,18 @@ export const NOTES: Record<string, RouteNotes> = {
     demoFiles: [demo("/shared-state/agent-readonly"), `${D}/readonly/WorkspaceContext.vue`],
   },
 
+  "/human-in-the-loop/useInterrupt": {
+    demonstrates: "The page's Approve / Cancel example (`useInterrupt({ renderInChat: false })` in `ApprovalPanel.vue`) and its multi-interrupt list, beside `CopilotChat` on the default BuiltInAgent. The panels render only when a run ends with an AG-UI interrupt.",
+    tryIt: { prompts: ["Pay invoice INV-1042 for $1,250 to Acme Corp. This payment needs my approval first."], pass: "The panel above the chat shows the interrupt message with Approve and Cancel.", fail: "The agent answers in text and no panel appears: the Built-in Agent emits no interrupts (the page says so)." },
+    demoFiles: [demo("/human-in-the-loop/useInterrupt"), `${D}/interrupts/ApprovalPanel.vue`, `${D}/interrupts/MultiInterrupt.vue`],
+  },
+
+  "/human-in-the-loop/headless": {
+    demonstrates: "The page has no code. The only headless API the docs give, the useInterrupt page's `ApprovalPanel` (`renderInChat: false`), is rendered in a side panel outside the chat (ADDED).",
+    tryIt: { prompts: ["Pay invoice INV-1042 for $1,250 to Acme Corp. This payment needs my approval first."], pass: "The side panel shows the pending request with Approve and Cancel.", fail: "Nothing pends: the Built-in Agent emits no interrupts (the page says so)." },
+    demoFiles: [demo("/human-in-the-loop/headless"), `${D}/interrupts/ApprovalPanel.vue`],
+  },
+
   "/human-in-the-loop": {
     demonstrates: "Pattern 1: `useHumanInTheLoop` registers `schedule_meeting`; the model calls it, `TimePickerCard` renders with `respond`, and the run resumes with `{ chosen_time: \"09:00\" }`. Pattern 2 (useInterrupt) is not built: the page says interrupts are unavailable on the Built-in Agent.",
     tryIt: { prompts: ["Schedule a meeting with Alex about the Q3 roadmap.", "Click Tomorrow at 09:00"], pass: "The amber picker appears with an enabled button; after the click the agent confirms 09:00.", fail: KEY_FAIL },

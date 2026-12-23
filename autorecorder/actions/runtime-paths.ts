@@ -3,7 +3,7 @@
  *
  * `PROJECT.runtimeWarmPath` covers the shared `/api/copilotkit`, but most of
  * the generative-UI, MCP, threads and auth demos mount a runtime of their own
- * (`/api/copilotkit-ogui`, `/api/copilotkit-mcp-apps`, …). A dev server
+ * (`/api/copilotkit-ogui`, `/api/copilotkit-sqlite`, …). A dev server
  * compiles each of those on its first request — which, without warming, is the
  * recording's first prompt, so it spends its 30s response window compiling and
  * the page fails as "agent never responded".

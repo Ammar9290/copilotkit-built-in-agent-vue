@@ -34,6 +34,21 @@ Stack: `@copilotkit/vue` 1.92.0, `@copilotkit/runtime` 1.92.0, `@copilotkit/sqli
 - **Result:** the runtime logs `Agent execution failed: Error: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.` (`@tanstack/ai` 1.11.0 requires `threadId`; the page's `chat()` passes none). The chat shows the user message and nothing else (probe, two runs).
 - The page is in the React sidebar; its Vue tab runs as its own Vite app (`frontend-genui/`, :5181, runtime :8482).
 
+### [Pausing the Agent for Input](https://docs.copilotkit.ai/vue/built-in-agent/human-in-the-loop/useInterrupt)
+**#8 The page's useInterrupt panel never appears: the Built-in Agent never emits an interrupt.**
+- **Doc:** `src/components/ApprovalPanel.vue` with `useInterrupt({ renderInChat: false })` and Approve / Cancel buttons; the page's own callout says "On the Built-in Agent, interrupts are temporarily unavailable" and points to `useHumanInTheLoop`.
+- **Result:** with the panel beside `<CopilotChat />` on the default BuiltInAgent, a request that needs approval ("Pay invoice INV-1042 … needs my approval first") finishes with no interrupt outcome (only "Thought for a few seconds", or a text reply saying it needs approval); `slotProps` stays empty and no Approve button renders (local probe, two runs). The page gives no Built-in Agent setup that emits one.
+
+### [Headless Interrupts](https://docs.copilotkit.ai/vue/built-in-agent/human-in-the-loop/headless)
+**#9 The page has no code, and nothing it describes can run on the Built-in Agent.**
+- **Doc:** "This page shows how to render the pending request anywhere in your Vue tree", then only a "Use `useHumanInTheLoop` on this framework" callout (interrupts unavailable on the Built-in Agent) and a "When should I use this?" list; no snippet.
+- **Result:** with the useInterrupt page's `ApprovalPanel` (`renderInChat: false`) in a side panel outside the chat (ADDED, the only headless API the docs show), the agent answers in text and nothing ever pends (local probe, two runs).
+
+### [Use any model router](https://docs.copilotkit.ai/vue/built-in-agent/backend/custom-agent)
+**#10 Every TanStack AI tab fails: "chat() needs a threadId".**
+- **Doc:** the TanStack AI tab of Quick Start, With Tools, System Prompt / Context / State and With forwardedProps: `type: "tanstack"` factories calling `chat({ adapter, messages, systemPrompts, … })` without `threadId`.
+- **Result:** each run ends in `RUN_ERROR: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.` (`@tanstack/ai` 1.11.0; all four TanStack agents, two runs each). The AI SDK and Custom tabs work.
+
 ## Partial (main feature works, minor defect)
 
 ### [Advanced Configuration](https://docs.copilotkit.ai/vue/built-in-agent/advanced-configuration)
@@ -51,5 +66,5 @@ Stack: `@copilotkit/vue` 1.92.0, `@copilotkit/runtime` 1.92.0, `@copilotkit/sqli
 - Threads Drawer: without a license key the drawer stays on "Loading threads…" instead of the documented locked view (licensed path works per the team QA doc).
 - Tool Call Rendering: the doc's TanStack backend tool is named `weather` while every renderer targets `get_weather`; the renderers are exercised against a harness `defineTool` agent.
 - Published types reject some doc samples (`labels` on Slots, `useHumanInTheLoop` / `useRenderTool` component props); they work at runtime and are cast with a comment.
-- Retired 2026-12-02: MCP Apps (`/vue/built-in-agent/mcp-apps`) now returns 404 and is gone from the sidebar; marked `reachable: none` in assignment.json and skipped in the recorder (it had no harness route).
+- [Runtime HTTP endpoints](https://docs.copilotkit.ai/vue/built-in-agent/backend/runtime-endpoints): a multi-route `GET /info` against the single-route handler answers 405, not the documented 404.
 - HARNESS: ports remapped (runtime 8480, doc 8200 via `PORT`; stand-in AG-UI agent 8481, doc 8000; Vite 5180, doc 5173 via `--port`).

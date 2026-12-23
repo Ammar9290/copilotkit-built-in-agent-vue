@@ -248,6 +248,44 @@
       ]
     },
     {
+      "id": "human-in-the-loop-useInterrupt",
+      "label": "Pausing the Agent for Input",
+      "kind": "guide",
+      "group": "Human-in-the-loop",
+      "child": true,
+      "docPath": "human-in-the-loop/useInterrupt",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        8
+      ],
+      "notes": [
+        "Issue: the Built-in Agent never ends a run with an interrupt (the page itself says interrupts are unavailable on it), so the page's useInterrupt ApprovalPanel never renders. FINDINGS.md #8.",
+        "2026-12-23: added by the owner's decision, built verbatim from the live Vue page (ApprovalPanel.vue, multi-interrupt template). Local probe 2/2 fail on CopilotKit 1.92.0: the recorder requires the panel's Approve button; it never appears."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "human-in-the-loop-headless",
+      "label": "Headless Interrupts",
+      "kind": "guide",
+      "group": "Human-in-the-loop",
+      "child": true,
+      "docPath": "human-in-the-loop/headless",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        9
+      ],
+      "notes": [
+        "Issue: the page has no code, and the Built-in Agent emits no interrupts (the page says so), so nothing ever pends in a headless panel. FINDINGS.md #9.",
+        "2026-12-23: added by the owner's decision. The demo renders the useInterrupt page's ApprovalPanel (renderInChat: false) outside the chat (ADDED). Local probe 2/2 fail on CopilotKit 1.92.0: the agent answers in text, the panel stays empty."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
       "id": "built-in-agent-server-tools",
       "label": "Server Tools",
       "kind": "guide",
@@ -346,24 +384,6 @@
       "links": []
     },
     {
-      "id": "mcp-apps",
-      "label": "MCP Apps",
-      "kind": "guide",
-      "group": "Open-Ended",
-      "child": true,
-      "docPath": "mcp-apps",
-      "reachable": "none",
-      "status": "N/A",
-      "findings": [],
-      "notes": [
-        "Team doc: ✅ working, but this harness has no route for it yet (not built, not filmed).",
-        "Retired 2026-12-02: doc page removed (404 at /vue/built-in-agent/mcp-apps, gone from the sidebar). Schema has no retired flag, so reachable=none.",
-        "2026-12-09: still 404 in the docs."
-      ],
-      "probed": false,
-      "links": []
-    },
-    {
       "id": "shared-state-rendering-in-app",
       "label": "Render agent state in your app",
       "kind": "guide",
@@ -408,14 +428,13 @@
       "child": true,
       "docPath": "backend/copilot-runtime",
       "reachable": "sidebar",
-      "status": null,
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Not tested: Backend section (QA-RULES §9). Team doc: ✅; route kept in the app."
+        "2026-12-23: out of the QA-RULES §9 Backend exclusion by the owner's decision. Doc code unchanged since the snapshot (prose-only drift). Local probe 2/2 pass on CopilotKit 1.92.0: /info lists the agent keys, default agent replies, header forwarding passes authorization and x-tenant-id and drops the denied headers, direct connection replies."
       ],
-      "probed": false,
-      "links": [],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+      "probed": true,
+      "links": []
     },
     {
       "id": "backend-runtime-endpoints",
@@ -425,14 +444,13 @@
       "child": true,
       "docPath": "backend/runtime-endpoints",
       "reachable": "sidebar",
-      "status": null,
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Not tested: Backend section (QA-RULES §9). Team doc: ✅; route kept in the app."
+        "2026-12-23: out of the QA-RULES §9 Backend exclusion by the owner's decision. Doc code unchanged (prose-only drift). Local probe 2/2 pass on CopilotKit 1.92.0: every route answers with the documented status (403 /threads and /threads/clear without identifyUser, 204 inspector-metadata, 400 bad stop, 404 unknown agent); both single-route chats reply."
       ],
-      "probed": false,
-      "links": [],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+      "probed": true,
+      "links": []
     },
     {
       "id": "backend-custom-agent",
@@ -442,14 +460,16 @@
       "child": true,
       "docPath": "backend/custom-agent",
       "reachable": "sidebar",
-      "status": null,
-      "findings": [],
-      "notes": [
-        "Not tested: Backend section (QA-RULES §9). Team doc: ✅; route kept in the app."
+      "status": "❌",
+      "findings": [
+        10
       ],
-      "probed": false,
-      "links": [],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+      "notes": [
+        "Issue: every TanStack AI tab fails: chat() needs a threadId (RUN_ERROR on each run). FINDINGS.md #10.",
+        "2026-12-23: out of the QA-RULES §9 Backend exclusion by the owner's decision. Doc code unchanged (prose-only drift). Local probe 2/2: AI SDK, Custom, async factory, AI SDK + tools (page turns teal), Custom + tool events and AI SDK + context pass; the AI SDK + reasoning tab (Anthropic) could not be checked locally (no valid ANTHROPIC_API_KEY, harness trouble); the four TanStack AI agents end in RUN_ERROR \"chat() needs a threadId\" on 2/2 direct runs."
+      ],
+      "probed": true,
+      "links": []
     },
     {
       "id": "backend-agent-runner",
@@ -459,14 +479,13 @@
       "child": true,
       "docPath": "backend/agent-runner",
       "reachable": "sidebar",
-      "status": null,
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Not tested: Backend section (QA-RULES §9). Team doc: ✅; route kept in the app."
+        "2026-12-23: out of the QA-RULES §9 Backend exclusion by the owner's decision. Doc code unchanged (prose-only drift). Local probe 2/2 pass on CopilotKit 1.92.0: \"Thread already running\" by default, supersede lets run #2 finish, SQLite read routes 422, SQLite chat replies."
       ],
-      "probed": false,
-      "links": [],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+      "probed": true,
+      "links": []
     },
     {
       "id": "backend-ag-ui",
@@ -476,14 +495,29 @@
       "child": true,
       "docPath": "backend/ag-ui",
       "reachable": "sidebar",
-      "status": null,
+      "status": "✅",
       "findings": [],
       "notes": [
-        "Not tested: Backend section (QA-RULES §9). Team doc: ✅; route kept in the app."
+        "2026-12-23: out of the QA-RULES §9 Backend exclusion by the owner's decision. Doc code unchanged. Local probe 2/2 pass on CopilotKit 1.92.0: run/text/message callbacks fire, the frontend agent is the runtime proxy, the HttpAgent on :8481 answers, tool-call callbacks fire for server-tools."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "auth",
+      "label": "Authentication",
+      "kind": "guide",
+      "group": "Backend",
+      "child": true,
+      "docPath": "auth",
+      "reachable": "none",
+      "status": "N/A",
+      "findings": [],
+      "notes": [
+        "2026-12-23: added by the owner's decision, but there is no Vue page: https://docs.copilotkit.ai/vue/built-in-agent/auth answers 308 to the Vue root (.md twin 404), and the Vue sidebar's Backend folder has no Authentication entry. The root /auth page is React/Next.js only (no Vue tab). Not built or probed (QA-RULES §9: reachable none)."
       ],
       "probed": false,
-      "links": [],
-      "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+      "links": []
     },
     {
       "id": "generative-ui-components",

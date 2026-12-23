@@ -71,7 +71,7 @@ Every page is registered in `config/pages.config.ts` (grouped in
 |---|---|
 | Slots | clicks the doc's welcome-screen button instead of typing |
 | Headless UI | the doc's own `<input aria-label="Message">`, replies as `article[data-role="assistant"]` |
-| Components as Tools, MCP Apps | the reply is a card or an app iframe, not text |
+| Components as Tools | the reply is a card, not text |
 | HITL Overview, Governed Actions | clicks the button the approval card renders |
 | VS Code Extension | `docOnly`: the doc is read on camera, nothing to drive |
 
@@ -139,7 +139,7 @@ unexplained failure and is treated as one.
    ✅ [PASS]  (24.1s) Frontend Tools (Vue) -> OAI-vue-12-FrontendTools.webm
    ⚠️  [PASS*] (31.7s) Slots (Vue) -> OAI-vue-03-Slots.webm
         · Doc page (…/custom-look-and-feel/slots): Timeout 25000ms exceeded
-   ❌ [FAIL]  (19.4s) MCP Apps (Vue) -> OAI-vue-16-McpApps.webm
+   ❌ [FAIL]  (19.4s) Sub-agents (Vue) -> OAI-vue-16-SubAgents.webm
         · Demo step failed: Agent never produced a response within 30s
 ```
 

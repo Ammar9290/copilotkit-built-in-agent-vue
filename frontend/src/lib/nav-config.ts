@@ -342,6 +342,28 @@ export const NAV: NavGroup[] = [
         status: "working",
         statusNote: "Verified 2026-11-20 by the autorecorder against a live model: TimePickerCard rendered with respond; the run resumed with 09:00. The doc's card needs a type cast.",
       },
+      // ADDED: 2026-12-23 (owner's page list), built from the live Vue page.
+      {
+        path: "/human-in-the-loop/useInterrupt",
+        hasDemo: true,
+        folder: "Human-in-the-loop",
+        title: "Pausing the Agent for Input",
+        docPath: `${B}/human-in-the-loop/useInterrupt`,
+        summary: "The page's ApprovalPanel (useInterrupt({ renderInChat: false })) and multi-interrupt list beside CopilotChat (default agent).",
+        status: "broken",
+        statusNote: "The page says interrupts are unavailable on the Built-in Agent; no run ends with an interrupt, so the panel never renders. See assignment.json.",
+      },
+      // ADDED: 2026-12-23 (owner's page list). The page has no code; the panel is the useInterrupt page's.
+      {
+        path: "/human-in-the-loop/headless",
+        hasDemo: true,
+        folder: "Human-in-the-loop",
+        title: "Headless Interrupts",
+        docPath: `${B}/human-in-the-loop/headless`,
+        summary: "The page shows no code; the useInterrupt page's ApprovalPanel is rendered in a side panel outside the chat (default agent).",
+        status: "broken",
+        statusNote: "No code on the page, and the Built-in Agent emits no interrupts, so nothing pends. See assignment.json.",
+      },
       // ADDED: 2026-12-02, tracked page; built 2026-12-07 from the live Vue page.
       {
         path: "/human-in-the-loop/governed-actions",
@@ -439,8 +461,8 @@ export const NAV: NavGroup[] = [
         title: "Use any model router",
         docPath: `${B}/backend/custom-agent`,
         summary: "Factory mode: one agent per AI SDK / TanStack AI / Custom tab of every example on the page.",
-        status: "partial",
-        statusNote: "AI SDK and Custom factories work (tools, context, reasoning, forwardedProps, async). Every TanStack AI factory fails: chat() needs a threadId.",
+        status: "broken",
+        statusNote: "2026-12-23: AI SDK and Custom factories work (tools, context, forwardedProps, async). Every TanStack AI factory fails: chat() needs a threadId (FINDINGS.md #10).",
       },
       {
         path: "/backend/agent-runner",
